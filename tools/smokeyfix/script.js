@@ -213,6 +213,31 @@ function processLog(log) {
         if (currentErrorGroup.length > 0) {
             currentErrorGroup.push(new LogLine(LineType.ERROR, line));
         }
+        if (line.split(' ').length < 5) {
+            continue;
+        }
+        if (line.split(' ')[4].includes("INFO")) {
+            allLogLines.push(new LogLine(LineType.INFO, line));
+            if (wasError) {
+                groupedErrors.push(currentErrorGroup);
+                currentErrorGroup = [];
+            }
+            wasError = false;
+        }
+        else if (line.split(' ')[4].includes("WARN") && !line.includes("Error loading class: ")) {
+            allLogLines.push(new LogLine(LineType.WARNING, line));
+            if (wasError) {
+                groupedErrors.push(currentErrorGroup);
+                currentErrorGroup = [];
+            }
+            wasError = false;
+        }
+        else if (line.split(' ')[4].includes("ERROR") || line.split(' ')[4].includes("FATAL") || line.includes("Error loading class: ")) {
+            logLine = new LogLine(LineType.ERROR, line.split(' ').slice(5).join(' '));
+            allLogLines.push(logLine);
+            currentErrorGroup.push(logLine);
+            wasError = true;
+        }
     }
     if (wasError) {
         groupedErrors.push(currentErrorGroup);
