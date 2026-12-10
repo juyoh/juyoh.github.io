@@ -51,5 +51,8 @@ body {
     margin-top: 20px;
     font-size: 17px;
     font-family: Arial, sans-serif;
+}
+.fix {
+    margin-top: 10px;
     background-color: #545454;
 }

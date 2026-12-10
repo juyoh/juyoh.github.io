@@ -258,6 +258,13 @@ function processLog(log) {
 }
 function addFix(fixHtml){
     const fixesContainer = document.getElementById('fixes');
+    
+    for (const child of fixesContainer.children) {
+        if (child.innerHTML.replaceAll('"', "'") === fixHtml.replaceAll('"', "'")) {
+            return;
+        }
+    }
+
     const fixElement = document.createElement('div');
     fixElement.classList.add('fix');
     fixElement.innerHTML = fixHtml;
@@ -298,10 +305,19 @@ function errorLineToFixHtml(line, nextLine, nextNextLine) {
     }
     if (line.includes("Error loading class: ")) {
         const fixesContainer = document.getElementById('fixes');
-        if (!fixesContainer.innerHTML.includes("This often happens when client mods are on the server, or a mod is missing a dependency")) {
-            const missingClass = line.split("Error loading class: ")[1];
-            addFix("Error loading class: <b>" + missingClass + "</b>.<p></p><b>This often happens when client mods are on the server, or a mod is missing a dependency</b>");
+        const missingClass = line.split("Error loading class: ")[1];
+        addFix("Error loading class: <b>" + missingClass + "</b>.<p></p><b>This often happens when client mods are on the server, or a mod is missing a dependency</b>");
+    }
+    if (line.includes("Server has additional mods that may be needed on the client:")) {
+        const allMods = line.split("Server has additional mods that may be needed on the client: ")[1];
+        const modList = allMods.split(", ");
+
+        var newHtml = "<b>Server has mods you don't! Try installing:</b><ul>";
+        for (const mod of modList) {
+            newHtml += "<li><span style='color: #FFAA00;'>" + mod.split("@")[0] + "</span> version: " + mod.split("@")[1] + "</li>";
         }
+        newHtml += "</ul>";
+        addFix(newHtml);
     }
 
 }
