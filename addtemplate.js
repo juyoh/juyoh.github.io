@@ -48,7 +48,7 @@ document.body.innerHTML = `<div id="caturday_banner" class="nodrag">
             <img src="/assets/images/gifs/stickers/linux.png">
             <img src="/assets/images/gifs/stickers/toebeans.gif">
         <a href="/LICENSE.txt" id="legalrubbish" style="display: block; color: inherit;">
-            Licensed MIT 2026
+            Licensed MIT 2027
         </a>
     </div>`
 
